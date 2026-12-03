@@ -78,7 +78,11 @@ public class PlayerController : MonoBehaviour
     {
         if (Dead) return;
 
+        bool wasGrounded = Grounded;
+        float verticalSpeedBeforeGrounding = rb.linearVelocity.y;
         Grounded = Physics2D.OverlapBox(rb.position, new Vector2(0.6f, 0.2f), 0f, groundMask) != null;
+        if (!wasGrounded && Grounded && verticalSpeedBeforeGrounding < -2f)
+            JuiceVFX.Landing(transform.position + Vector3.down * 0.45f);
         if (Grounded) lastGrounded = Time.time;
 
         float raw = move.x;

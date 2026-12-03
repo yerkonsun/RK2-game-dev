@@ -34,10 +34,12 @@ public class Health : MonoBehaviour
         Current = Mathf.Max(0, Current - amount);
         Changed?.Invoke(Current, maxHP);
         Damaged?.Invoke();
+        JuiceVFX.Hit(transform.position + Vector3.up * 0.2f);
 
         if (Current == 0)
         {
             IsDead = true;
+            JuiceVFX.Death(transform.position);
             Died?.Invoke();
             return true;
         }
@@ -53,6 +55,7 @@ public class Health : MonoBehaviour
         Current = 0;
         IsDead = true;
         Changed?.Invoke(Current, maxHP);
+        JuiceVFX.Death(transform.position);
         Died?.Invoke();
     }
 

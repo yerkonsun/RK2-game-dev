@@ -28,12 +28,14 @@ public class Pickup : MonoBehaviour
 
         if (kind == Kind.Crystal)
         {
+            JuiceVFX.Pickup(transform.position);
             GameManager.Instance.AddCrystal();
         }
         else
         {
             Health h = player.GetComponent<Health>();
             if (h.Current >= h.maxHP) return;
+            JuiceVFX.Pickup(transform.position);
             h.Heal(1);
             Sfx.Play("pickup");
         }

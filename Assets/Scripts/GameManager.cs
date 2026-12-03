@@ -63,6 +63,7 @@ public class GameManager : MonoBehaviour
         if (ending) return;
         ending = true;
         Sfx.Play("win");
+        PlayWinEffect();
         SceneLoader.Load(nextScene);
     }
 
@@ -85,7 +86,15 @@ public class GameManager : MonoBehaviour
     {
         if (ending) return;
         ending = true;
+        PlayWinEffect();
         StartCoroutine(TreasureRoutine());
+    }
+
+    void PlayWinEffect()
+    {
+        PlayerController player = FindAnyObjectByType<PlayerController>();
+        Vector3 position = player != null ? player.transform.position : transform.position;
+        JuiceVFX.Win(position + Vector3.up * 0.5f);
     }
 
     IEnumerator TreasureRoutine()
