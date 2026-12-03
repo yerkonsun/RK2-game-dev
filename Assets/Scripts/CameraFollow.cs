@@ -12,6 +12,8 @@ public class CameraFollow : MonoBehaviour
 
     Camera cam;
     Transform target;
+    ImpactFeedback impactFeedback;
+    Vector3 appliedShakeOffset;
 
     void Awake()
     {
@@ -46,8 +48,20 @@ public class CameraFollow : MonoBehaviour
 
     void LateUpdate()
     {
-        if (target == null) { FindTarget(); return; }
-        Vector3 d = Desired();
-        transform.position = Vector3.Lerp(transform.position, d, 1f - Mathf.Exp(-smooth * Time.deltaTime));
+        // Remove last frame's presentation offset before calculating the camera's
+        // actual follow position, so screen shake cannot accumulate into camera drift.
+        Vector3 followPosition = transform.position - appliedShakeOffset;
+        transform.position = followPosition;
+
+        if (target == null) FindTarget();
+        if (target != null)
+        {
+            Vector3 d = Desired();
+            transform.position = Vector3.Lerp(followPosition, d, 1f - Mathf.Exp(-smooth * Time.deltaTime));
+        }
+
+        if (impactFeedback == null) impactFeedback = GetComponent<ImpactFeedback>();
+        appliedShakeOffset = impactFeedback != null ? impactFeedback.ShakeOffset : Vector3.zero;
+        transform.position += appliedShakeOffset;
     }
 }

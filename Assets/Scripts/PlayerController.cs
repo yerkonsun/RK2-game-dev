@@ -133,6 +133,7 @@ public class PlayerController : MonoBehaviour
     {
         if (Dead) return;
         if (!health.TakeDamage(damage)) return;
+        ImpactFeedback.TriggerStrongHit();
         if (health.IsDead) return;
 
         float dir = transform.position.x >= sourcePosition.x ? 1f : -1f;

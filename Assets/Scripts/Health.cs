@@ -40,6 +40,8 @@ public class Health : MonoBehaviour
         {
             IsDead = true;
             JuiceVFX.Death(transform.position);
+            if (GetComponent<PlayerController>() == null)
+                ImpactFeedback.TriggerStrongHit();
             Died?.Invoke();
             return true;
         }
@@ -56,6 +58,7 @@ public class Health : MonoBehaviour
         IsDead = true;
         Changed?.Invoke(Current, maxHP);
         JuiceVFX.Death(transform.position);
+        ImpactFeedback.TriggerStrongHit();
         Died?.Invoke();
     }
 
